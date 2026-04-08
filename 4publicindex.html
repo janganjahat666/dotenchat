@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOTEN - Chat Real-time</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-white">
+  <div id="app" class="max-w-7xl mx-auto h-screen flex flex-col">
+    <!-- Login / Register -->
+    <div id="auth-screen" class="flex-1 flex items-center justify-center">
+      <div class="w-full max-w-md bg-gray-800 p-8 rounded-3xl shadow-2xl">
+        <div class="text-center mb-8">
+          <h1 class="text-5xl font-bold text-emerald-400">DOTEN</h1>
+          <p class="text-gray-400 mt-2">Chat real-time seperti WhatsApp</p>
+        </div>
+        <div class="flex gap-2 mb-6">
+          <button onclick="showTab(0)" id="tab-login" class="flex-1 py-3 rounded-2xl bg-emerald-500 font-semibold">Login</button>
+          <button onclick="showTab(1)" id="tab-register" class="flex-1 py-3 rounded-2xl bg-gray-700 font-semibold">Daftar</button>
+        </div>
+
+        <div id="login-form">
+          <input id="login-email" type="email" placeholder="Email" class="w-full mb-3 px-5 py-4 rounded-2xl bg-gray-700 focus:outline-none">
+          <input id="login-password" type="password" placeholder="Password" class="w-full mb-6 px-5 py-4 rounded-2xl bg-gray-700 focus:outline-none">
+          <button onclick="login()" class="w-full py-4 bg-emerald-500 hover:bg-emerald-600 rounded-2xl font-bold text-lg">Masuk</button>
+        </div>
+
+        <div id="register-form" class="hidden">
+          <input id="reg-name" type="text" placeholder="Nama lengkap" class="w-full mb-3 px-5 py-4 rounded-2xl bg-gray-700 focus:outline-none">
+          <input id="reg-email" type="email" placeholder="Email" class="w-full mb-3 px-5 py-4 rounded-2xl bg-gray-700 focus:outline-none">
+          <input id="reg-password" type="password" placeholder="Password" class="w-full mb-6 px-5 py-4 rounded-2xl bg-gray-700 focus:outline-none">
+          <button onclick="register()" class="w-full py-4 bg-emerald-500 hover:bg-emerald-600 rounded-2xl font-bold text-lg">Daftar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="hidden flex-1 flex flex-col md:flex-row">
+      <!-- Sidebar -->
+      <div class="w-full md:w-80 bg-gray-800 border-r border-gray-700 flex flex-col">
+        <div class="p-4 border-b border-gray-700 flex items-center gap-3">
+          <div class="w-10 h-10 bg-emerald-500 rounded-2xl flex items-center justify-center text-2xl">👋</div>
+          <h1 class="text-2xl font-bold text-emerald-400">DOTEN</h1>
+        </div>
+        <div class="p-3">
+          <input id="search" type="text" placeholder="Cari kontak..." class="w-full px-4 py-3 rounded-2xl bg-gray-700 text-sm focus:outline-none">
+        </div>
+        <div id="contacts-list" class="flex-1 overflow-y-auto"></div>
+      </div>
+
+      <!-- Chat Area -->
+      <div class="flex-1 flex flex-col">
+        <div id="chat-header" class="h-14 bg-gray-800 border-b border-gray-700 px-4 flex items-center gap-3">
+          <div id="chat-avatar" class="w-9 h-9 bg-gray-600 rounded-2xl"></div>
+          <div>
+            <div id="chat-name" class="font-semibold"></div>
+            <div id="chat-status" class="text-xs text-emerald-400">online</div>
+          </div>
+        </div>
+
+        <div id="messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-[url('https://picsum.photos/id/1015/1200/800')] bg-cover"></div>
+
+        <div class="p-4 bg-gray-800 border-t border-gray-700 flex gap-2">
+          <input id="message-input" type="text" placeholder="Ketik pesan..." class="flex-1 px-5 py-4 rounded-3xl bg-gray-700 focus:outline-none">
+          <button onclick="sendMessage()" class="w-12 h-12 bg-emerald-500 hover:bg-emerald-600 rounded-3xl flex items-center justify-center text-2xl">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
